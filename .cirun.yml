@@ -1,0 +1,13 @@
+# Throwaway smoke test for the Epox CI pilot (docs/development/ci-runson-pilot.md Part A).
+# Contains nothing sensitive. Safe to delete.
+runners:
+  - name: cirun-smoke
+    cloud: gcp
+    instance_type: e2-standard-2
+    machine_image: ubuntu-2204-lts
+    preemptible: true
+    region: us-central1-b
+    labels:
+      - cirun-smoke
+    extra_config:
+      project_id: epox-ci

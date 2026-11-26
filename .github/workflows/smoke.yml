@@ -1,0 +1,16 @@
+name: smoke
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: "cirun-smoke--${{ github.run_id }}"
+    steps:
+      - name: Machine facts
+        run: |
+          uname -a
+          nproc
+          free -g
+          df -h /
+          whoami
+          sudo -n true && echo sudo-ok
