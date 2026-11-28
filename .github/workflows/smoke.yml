@@ -14,3 +14,16 @@ jobs:
           df -h /
           whoami
           sudo -n true && echo sudo-ok
+
+  smoke-label:
+    # Cirun's newer config-free label (no .cirun.yml): provider/instance/spot/disk in the label itself.
+    runs-on: cirun/gcp/n2-standard-4/spot/100gb
+    steps:
+      - name: Machine facts
+        run: |
+          uname -a
+          nproc
+          free -g
+          df -h /
+          whoami
+          sudo -n true && echo sudo-ok
