@@ -4,7 +4,7 @@ runners:
   - name: cirun-smoke
     cloud: gcp
     instance_type: e2-standard-2
-    machine_image: ubuntu-2204-lts
+    machine_image: 'epox-ci:epox-ci-runner-v1'
     preemptible: true
     region: us-central1-b
     labels:

@@ -14,6 +14,15 @@ jobs:
           df -h /
           whoami
           sudo -n true && echo sudo-ok
+      - name: Image tools (Node, Yarn shim, Docker, ffmpeg, baked Postgres image)
+        run: |
+          node -v
+          corepack --version
+          docker --version
+          docker run --rm hello-world | head -3 || sudo docker run --rm hello-world | head -3
+          docker images --format '{{.Repository}}:{{.Tag}}' || sudo docker images --format '{{.Repository}}:{{.Tag}}'
+          ffmpeg -version | head -1
+          git --version
 
   smoke-label:
     # Cirun's newer config-free label (no .cirun.yml): provider/instance/spot/disk in the label itself.
